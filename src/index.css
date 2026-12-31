@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080a12;
+  --color-surface: #111827;
+  --color-surface-soft: #0d1220;
+  --color-ink: #f5f5f5;
+  --color-muted: #999999;
+  --color-cyan: #35d9ff;
+  --color-violet: #a879ff;
+  --color-hairline: rgba(245, 245, 245, 0.09);
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080a12;
+    color: #f5f5f5;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+  }
+
+  body {
+    background-color: #080a12;
+    color: #f5f5f5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active a,
+    body.custom-cursor-active button,
+    body.custom-cursor-active [role="button"],
+    body.custom-cursor-active input,
+    body.custom-cursor-active textarea,
+    body.custom-cursor-active select {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    background-color: #35d9ff;
+    color: #080a12;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080a12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #35d9ff, #a879ff);
+    border-radius: 9999px;
+  }
+}
+
+/* Subtle futuristic background grid (translucent so LivingBackground constellation shines through) */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(53, 217, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 121, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Global kinetic sheen & tactile spring-press feedback on EVERY page button */
+button:not([disabled]):not(.no-shimmer),
+a.rounded-full:not(.no-shimmer) {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    color 0.22s ease;
+}
+
+button:not([disabled]):not(.no-shimmer):active,
+a.rounded-full:not(.no-shimmer):active {
+  transform: scale(0.955);
+}
+
+button:not([disabled]):not(.no-shimmer)::after,
+a.rounded-full:not(.no-shimmer)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.2) 48%,
+    rgba(53, 217, 255, 0.25) 56%,
+    transparent 80%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+button:not([disabled]):not(.no-shimmer):hover::after,
+a.rounded-full:not(.no-shimmer):hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Subtle section hairline glow separators */
+main section[id] {
+  position: relative;
+}
+main section[id]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(76%, 920px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(53, 217, 255, 0.35),
+    rgba(168, 121, 255, 0.35),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Fine film grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Controlled futuristic gradient text */
+.text-gradient-accent {
+  background: linear-gradient(100deg, #35d9ff 0%, #8eb6ff 48%, #a879ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glassmorphism surface */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.74), rgba(10, 14, 24, 0.8));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 42px -20px rgba(0, 0, 0, 0.65);
+  transition: background 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Subtle natural portrait lighting & edge grading (never alters face) */
+.portrait-grade {
+  filter: contrast(1.03) saturate(0.97) brightness(0.98);
+}
+
+/* Decorative orbital border ring around portrait perimeter */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-orbit-slow {
+  animation: slow-spin 22s linear infinite;
+}
+
+/* 3D perspective helpers for Ability Card */
+.perspective-1400 {
+  perspective: 1400px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-holo-sheen {
+  background: linear-gradient(
+    118deg,
+    transparent 18%,
+    rgba(53, 217, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(168, 121, 255, 0.14) 64%,
+    transparent 82%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Subtle portrait floating animation */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+/* Infinite marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-marquee {
+  animation: marquee-scroll 38s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Status beacon */
+@keyframes beacon-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.45);
+  }
+}
+.animate-beacon {
+  animation: beacon-pulse 2.2s ease-in-out infinite;
+}
+
+:focus-visible {
+  outline: 2px solid #35d9ff;
+  outline-offset: 3px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* =====================================================================
+   LIGHT THEME ("BULB ON") — Crisp Studio Ivory & Deep Midnight Slate
+   Triggered by pulling the hanging bulb rope (data-theme="light")
+   ===================================================================== */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #f4f7fc;
+  color: #0b1220;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #e8eef7;
+}
+
+html[data-theme="light"] .cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.045) 1px, transparent 1px);
+}
+
+html[data-theme="light"] .grain-overlay {
+  opacity: 0.014;
+}
+
+html[data-theme="light"] .text-gradient-accent {
+  background: linear-gradient(100deg, #0284c7 0%, #2563eb 48%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="light"] .glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 252, 0.88));
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 18px 44px -22px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] header.border-b {
+  background-color: rgba(244, 247, 252, 0.86) !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html[data-theme="light"] footer {
+  background-color: #eaeff8 !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+/* Primary backgrounds mapped cleanly to light studio surfaces */
+html[data-theme="light"] .bg-\[\#080A12\],
+html[data-theme="light"] .bg-\[\#080A12\]\/80,
+html[data-theme="light"] .bg-\[\#080A12\]\/85,
+html[data-theme="light"] .bg-\[\#080A12\]\/72,
+html[data-theme="light"] .bg-\[\#080A12\]\/70,
+html[data-theme="light"] .bg-\[\#080A12\]\/60,
+html[data-theme="light"] .bg-\[\#080A12\]\/55,
+html[data-theme="light"] .bg-\[\#0B0F1A\]\/85,
+html[data-theme="light"] .bg-\[\#0B0F1A\],
+html[data-theme="light"] .bg-\[\#0B101D\],
+html[data-theme="light"] .bg-\[\#0C111E\]\/90,
+html[data-theme="light"] .bg-\[\#0E1320\]\/90,
+html[data-theme="light"] .bg-\[\#0E1320\],
+html[data-theme="light"] .bg-\[\#0D1322\] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-theme="light"] .bg-\[\#111827\],
+html[data-theme="light"] .bg-\[\#111827\]\/80,
+html[data-theme="light"] .bg-\[\#111827\]\/75,
+html[data-theme="light"] .bg-\[\#111827\]\/70,
+html[data-theme="light"] .bg-\[\#111827\]\/65 {
+  background-color: rgba(241, 245, 252, 0.92) !important;
+}
+
+/* Override heavy dark gradients on showcase cards for warm studio daylight */
+html[data-theme="light"] [class*="from-[#0F172A]"],
+html[data-theme="light"] [class*="from-[#0D1E31]"],
+html[data-theme="light"] [class*="from-[#131C31]"],
+html[data-theme="light"] [class*="from-[#12182A]"] {
+  background-image: linear-gradient(145deg, #ffffff 0%, #f1f5fb 55%, #e9eef8 100%) !important;
+}
+
+/* Crisp readable ink across all text utilities */
+html[data-theme="light"] .text-\[\#F5F5F5\],
+html[data-theme="light"] .text-\[\#E5E7EB\] {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-\[\#D1D5DB\] {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .text-\[\#999999\],
+html[data-theme="light"] .text-\[\#888888\] {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-\[\#777777\],
+html[data-theme="light"] .text-\[\#6B7280\] {
+  color: #64748b !important;
+}
+
+/* Deeper accessible cyan & violet text hues on light paper */
+html[data-theme="light"] .text-\[\#35D9FF\] {
+  color: #0284c7 !important;
+}
+html[data-theme="light"] .text-\[\#A879FF\],
+html[data-theme="light"] .text-\[\#C4A6FF\],
+html[data-theme="light"] .text-\[\#D8C2FF\] {
+  color: #6d28d9 !important;
+}
+html[data-theme="light"] .text-\[\#C8F4FF\] {
+  color: #0369a1 !important;
+}
+html[data-theme="light"] .text-\[\#E5D4FF\] {
+  color: #5b21b6 !important;
+}
+html[data-theme="light"] .text-amber-300,
+html[data-theme="light"] .text-amber-300\/90 {
+  color: #b45309 !important;
+}
+
+/* Subtle dark hairlines instead of white hairlines */
+html[data-theme="light"] [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.11) !important;
+}
+
+html[data-theme="light"] .bg-white\/\[0\.08\],
+html[data-theme="light"] .bg-white\/\[0\.1\] {
+  background-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] textarea {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Keep solid cyan-violet CTA pills dark-text-crisp and readable */
+html[data-theme="light"] .text-\[\#080A12\] {
+  color: #080a12 !important;
+}
+
+/* Keep dark label pills over full-bleed project photography crisp */
+html[data-theme="light"] .portrait-overlay-tag {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-beacon,
+  .animate-orbit-slow {
+    animation: none;
+  }
+}
