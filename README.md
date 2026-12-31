@@ -1,28 +1,29 @@
-# OM SALOKHE — Personal Portfolio
+# OM SALOKHE | Personal Portfolio
 
-A futuristic, interactive personal portfolio website for **OM SALOKHE** (Final-Year Engineering Student — Data Science at Dr. D. Y. Patil Pratishthan's College of Engineering, Kolhapur).
+## Futuristic Personal Portfolio Website
 
-## Features
+Welcome to my personal portfolio! Explore my professional journey, technical expertise, projects and achievements.
 
-- **Interactive Hanging Bulb Theme Switcher** — Pull the braided rope (drag, click, or press Enter/Space) to toggle between **Dark Mode** (`#080A12` obsidian with electric cyan `#35D9FF` & neon violet `#A879FF`) and **Light Mode** (`#F4F7FC` studio ivory) with spring pendulum physics and a radial light wave.
-- **Living Neural Constellation Background** — Full-viewport animated canvas with synaptic lines, cursor interaction, scroll-velocity parallax, drifting aurora orbs, and click shockwaves.
-- **Element-Aware Click Animations** — Distinct GPU-accelerated bursts for buttons, links, cards, inputs, and open canvas clicks, plus a diagonal navigation warp effect.
-- **Cinematic Preloader & Split-Screen Hero** — Features Om Salokhe's real professional portrait, rotating roles, Three.js wave field, magnetic CTAs, and quick contact links.
-- **Interactive Skill Doors (5)** — Python Development, Artificial Intelligence, Data Science, Data Analytics, and Automation & Testing with hover expansion and detail modals.
-- **My Story & Career Timeline** — Scroll-drawn vertical timeline covering education, internships (Octazen Technology, AICTE TechSaksham, Infosys Springboard, Deloitte Australia), and hackathon recognition.
-- **3D Tilt & Flip Ability Card** — Pointer-reactive ID pass showcasing portrait, skills, phone, education, and official links.
-- **Selected Projects (5)** — Filterable cards with problem/solution modals for Kisan Nursery Connect, Spam Detection, Flipkart Automation, CivicCare, and AI-Powered Internship Allocation & Recommendation Platform.
-- **Technical Skills & CX Analytics Explorer** — Six expertise pillars plus an interactive NPS, CSAT, App Drop-off, and Support Tickets visualization (clearly labeled as illustrative demo data).
-- **Certifications, Hackathon & Coding Profiles** — Gen-Next AI Hackathon (4th Rank among selected teams), 5 verified certifications, LinkedIn, LeetCode, and a live GitHub public API repository feed.
-- **Multi-Step Contact Form** — Validated 3-step form with honeypot spam protection, optional `VITE_CONTACT_ENDPOINT` integration, and `mailto:` / copy-draft fallback.
+- 🌐 **Live Portfolio:** [Visit My Website](https://myportfolio-gules-one-49.vercel.app/)
+- 💻 **GitHub:** [Om-007-Salokhe](https://github.com/Om-007-Salokhe)
+- 💼 **LinkedIn:** [Om Salokhe](https://www.linkedin.com/in/om-salokhe-219a07345)
+- 🧩 **LeetCode:** [Om_Salokhe](https://leetcode.com/u/Om_Salokhe/)
 
-## Tech Stack
+**Built with:** React, TypeScript, Tailwind CSS, GSAP and Framer Motion.
 
-- React 19 + TypeScript + Vite
-- Tailwind CSS v4
-- GSAP (`ScrollTrigger`) + Framer Motion + Lenis
-- Three.js + Canvas 2D
-- Lucide React icons
+---
+
+## Key Highlights
+
+- **Interactive Hanging Bulb Theme Switcher** — Pull the rope (drag or click) to toggle between Dark Mode and Light Mode.
+- **Living Animated Background** — Interactive neural constellation canvas with scroll parallax, aurora orbs, and click shockwaves.
+- **Element-Aware Click Animations** — Unique GPU-accelerated effects for buttons, links, cards, inputs, and canvas clicks.
+- **Interactive Skill Doors** — Five expandable disciplines covering Python, AI/ML, Data Science, Data Analytics, and Automation & Testing.
+- **My Story & 3D Ability Card** — Personal career timeline and a tilt-and-flip digital identity card featuring my profile photo.
+- **Selected Projects** — Kisan Nursery Connect, Spam Detection, Flipkart Automation, CivicCare, and AI-Powered Internship Allocation & Recommendation Platform.
+- **Skills & CX Analytics** — Six expertise pillars plus an interactive NPS, CSAT, App Drop-off, and Support Tickets explorer (clearly labeled as demo data).
+- **Certifications, Achievements & Live GitHub Feed** — Gen-Next AI Hackathon (4th Rank), verified certifications, and live repositories fetched via GitHub's public API.
+- **Multi-Step Contact Form** — Direct call (`+91 7058920742`), email (`omsalokhe2004@gmail.com`), spam protection, and optional Formspree integration via `VITE_CONTACT_ENDPOINT`.
 
 ## Run Locally
 
@@ -31,24 +32,15 @@ npm install
 npm run dev
 ```
 
-## Build & Verify
+## Build
 
 ```bash
 npx tsc --noEmit
 npm run lint
 npm run build
-npm run preview
 ```
 
-## Configuration
+## Contact
 
-All personal details, links, projects, skills, and credentials are centralized in `src/data/`:
-
-- `src/data/personal.ts`
-- `src/data/socialLinks.ts`
-- `src/data/skills.ts`
-- `src/data/projects.ts`
-- `src/data/experience.ts`
-- `src/data/certifications.ts`
-
-Copy `.env.example` to `.env` to configure `VITE_CONTACT_ENDPOINT` or `VITE_GITHUB_USERNAME`.
+- **Email:** [omsalokhe2004@gmail.com](mailto:omsalokhe2004@gmail.com)
+- **Phone:** [+91 7058920742](tel:+917058920742)
